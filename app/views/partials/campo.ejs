@@ -1,0 +1,14 @@
+<%
+let erro=null;
+if(erros){ erros.errors.forEach(function(e){ if(e.path==n){ erro=e; } }); }
+const valor=(valores&&valores[n])||'';
+const attrs=locals.attrs||'';
+const opts=locals.opts||[];
+const marca=erro?' class="erro-campo" aria-invalid="true"':'';
+%>
+<label for="<%= n %>"><%= l %></label>
+<% if(t==='select'){ %><select id="<%= n %>" name="<%= n %>" <%- attrs %><%- marca %>><option value="">Escolha uma opção</option><% opts.forEach(function(o){ %><option value="<%= o[0] %>"<%- valor===o[0]?' selected':'' %>><%= o[1] %></option><% }) %></select>
+<% } else if(t==='textarea'){ %><textarea id="<%= n %>" name="<%= n %>" rows="4" <%- attrs %><%- marca %>><%= valor %></textarea>
+<% } else { %><input id="<%= n %>" name="<%= n %>" type="<%= t %>" value="<%= t==='password'?'':valor %>" <%- attrs %><%- marca %>>
+<% } %>
+<p class="erro" id="e-<%= n %>" role="alert"><%= erro?erro.msg:'' %></p>

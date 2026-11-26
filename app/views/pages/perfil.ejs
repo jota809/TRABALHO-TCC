@@ -1,0 +1,14 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<h1>Meu perfil</h1>
+<p>Conte o que você já sabe fazer. Empresas encontram você pelas suas habilidades, mesmo sem experiência.</p>
+<form class="card box" method="post" action="/perfil" data-validate novalidate>
+<%- include('../partials/campo',{n:'nome',l:'Nome completo',t:'text',attrs:'required minlength="3" maxlength="80"'}) %>
+<%- include('../partials/campo',{n:'escolaridade',l:'Escolaridade',t:'select',attrs:'required',opts:[['Ensino médio','Ensino médio'],['Ensino técnico','Ensino técnico'],['Ensino superior','Ensino superior']]}) %>
+<%- include('../partials/campo',{n:'curso',l:'Curso ou escola',t:'text',attrs:'required minlength="2" maxlength="80"'}) %>
+<%- include('../partials/campo',{n:'habilidades',l:'Habilidades (separe por vírgula)',t:'text',attrs:'required minlength="3" maxlength="200" placeholder="Ex.: HTML, Canva, atendimento"'}) %>
+<%- include('../partials/campo',{n:'certificados',l:'Cursos e certificados (opcional)',t:'text',attrs:'maxlength="200"'}) %>
+<button class="btn" type="submit">Salvar perfil</button>
+<%- include('../partials/retorno') %>
+</form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,15 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<h1>Projetos</h1>
+<p>Veja os projetos de estudantes e jovens talentos.</p>
+<details class="box" <%= (erros || retorno) ? 'open' : '' %>>
+<summary>Adicionar projeto</summary>
+<form method="post" action="/projetos" data-validate novalidate>
+<%- include('../partials/campo',{n:'titulo',l:'Título do projeto',t:'text',attrs:'required minlength="3" maxlength="80"'}) %>
+<%- include('../partials/campo',{n:'descricao',l:'Descrição',t:'textarea',attrs:'required minlength="10" maxlength="300"'}) %>
+<button class="btn" type="submit">Publicar projeto</button>
+<%- include('../partials/retorno') %>
+</form>
+</details>
+<ul class="grid"><% lista.forEach(function(i){ %><li class="card"><h3><%= i.titulo %></h3><p><%= i.descricao %></p></li><% }) %><% if(!lista.length){ %><li class="card"><p>Nenhum projeto ainda. Seja o primeiro a adicionar!</p></li><% } %></ul>
+<%- include('../partials/footer') %>

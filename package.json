@@ -1,0 +1,1 @@
+{"name":"workedin","version":"1.0.0","description":"","license":"ISC","author":"","type":"commonjs","main":"app.js","scripts":{"start":"node app.js"},"dependencies":{"ejs":"^3.1.10","express":"^4.22.3","express-validator":"^7.2.0"}}

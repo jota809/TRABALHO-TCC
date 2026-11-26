@@ -1,0 +1,4 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<h1>Candidatos</h1><p>Encontre jovens pelas habilidades e pela formação.</p><form action="/candidatos" method="get" role="search"><label for="habilidade">Habilidade</label><input id="habilidade" name="habilidade" type="search" maxlength="40" value="<%= valores.habilidade || '' %>" placeholder="Ex.: design, JavaScript, vendas"><button class="btn" type="submit">Buscar candidatos</button></form><ul class="grid"><% lista.forEach(function (p) { %><li class="card"><span class="tag"><%= p.escolaridade %></span><h3><%= p.nome %></h3><p><%= p.curso %></p><p>Habilidades: <%= p.habilidades %></p><% if (p.certificados) { %><p>Certificados: <%= p.certificados %></p><% } %></li><% }); %></ul><% if (lista.length == 0) { %><p>Nenhum candidato encontrado com essa habilidade.</p><% } %>
+<%- include('../partials/footer') %>

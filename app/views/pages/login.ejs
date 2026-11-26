@@ -1,0 +1,11 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<h1>Bem-vindo de volta!</h1>
+<form class="card box" method="post" action="/login" data-validate novalidate>
+<%- include('../partials/campo',{n:'email',l:'E-mail',t:'email',attrs:'required autocomplete="email"'}) %>
+<%- include('../partials/campo',{n:'senha',l:'Senha',t:'password',attrs:'required minlength="8" autocomplete="current-password"'}) %>
+<button class="btn" type="submit">Entrar</button>
+<%- include('../partials/retorno') %>
+</form>
+<p class="box">Ainda não tem conta? <a href="/cadastro">Criar conta</a></p>
+<%- include('../partials/footer') %>

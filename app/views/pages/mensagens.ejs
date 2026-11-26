@@ -1,0 +1,11 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<h1>Mensagens</h1>
+<p>Combine entrevistas e tire dúvidas direto com a empresa ou o candidato.</p>
+<ul class="grid"><% lista.forEach(function(i){ %><li class="card"><% if(i.titulo){ %><h3><%= i.titulo %></h3><% } %><p><%= i.descricao||i.texto %></p></li><% }) %></ul>
+<form class="card box" method="post" action="/mensagens" data-validate novalidate>
+<%- include('../partials/campo',{n:'texto',l:'Nova mensagem',t:'textarea',attrs:'required maxlength="500"'}) %>
+<button class="btn" type="submit">Enviar</button>
+<%- include('../partials/retorno') %>
+</form>
+<%- include('../partials/footer') %>

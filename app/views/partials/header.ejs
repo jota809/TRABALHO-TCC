@@ -1,0 +1,11 @@
+<%
+const nav=[['/','Início'],['/projetos','Projetos'],['/candidatos','Candidatos'],['/categorias','Categorias'],['/meus-projetos','Meus projetos'],['/mensagens','Mensagens'],['/dicas','Dicas'],['/ajuda','Ajuda'],['/login','Entrar']];
+%>
+<header class="top">
+  <a class="logo" href="/" aria-label="workedin, início"><i aria-hidden="true">w</i>workedin</a>
+  <button id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Principal">
+    <% nav.forEach(function(n){ %><a href="<%= n[0] %>"<%- n[0]===page ? ' aria-current="page"' : '' %>><%= n[1] %></a><% }) %>
+  </nav>
+</header>
+<main class="wrap">

@@ -1,0 +1,13 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<h1>Criar conta</h1>
+<form class="card box" method="post" action="/cadastro" data-validate novalidate>
+<%- include('../partials/campo',{n:'tipo',l:'Eu sou',t:'select',attrs:'required',opts:[['estudante','Estudante (quero trabalhar)'],['empresa','Empresa (quero contratar)']]}) %>
+<%- include('../partials/campo',{n:'nome',l:'Nome completo',t:'text',attrs:'required minlength="3" maxlength="80" autocomplete="name"'}) %>
+<%- include('../partials/campo',{n:'email',l:'E-mail',t:'email',attrs:'required autocomplete="email"'}) %>
+<%- include('../partials/campo',{n:'senha',l:'Senha',t:'password',attrs:'required minlength="8" autocomplete="new-password"'}) %>
+<%- include('../partials/campo',{n:'confirmar',l:'Confirmar senha',t:'password',attrs:'required data-match="senha" autocomplete="new-password"'}) %>
+<button class="btn" type="submit">Cadastrar</button>
+<%- include('../partials/retorno') %>
+</form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,13 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<h1>Meus projetos</h1>
+<p><a href="/perfil">Completar meu perfil</a></p>
+<p>Projetos de escola, curso ou hobby valem como experiência.</p>
+<form class="card box" method="post" action="/meus-projetos" data-validate novalidate>
+<%- include('../partials/campo',{n:'titulo',l:'Título do projeto',t:'text',attrs:'required minlength="3" maxlength="80"'}) %>
+<%- include('../partials/campo',{n:'descricao',l:'Descrição',t:'textarea',attrs:'required minlength="10" maxlength="300"'}) %>
+<button class="btn" type="submit">Adicionar projeto</button>
+<%- include('../partials/retorno') %>
+</form>
+<ul class="grid"><% lista.forEach(function(i){ %><li class="card"><% if(i.titulo){ %><h3><%= i.titulo %></h3><% } %><p><%= i.descricao||i.texto %></p></li><% }) %></ul>
+<%- include('../partials/footer') %>
